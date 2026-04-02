@@ -10,27 +10,41 @@ function App() {
   const [role, setRole] = useState("");
   const [skills, setSkills] = useState([]);
 
-  const registerUser = () => {
-    fetch("https://resume-analyzer-6f4q.onrender.com/users/register", {
-      method: "POST",
-      headers: {
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        name: name,
-        email: email,
-        password: "1234",
-        role: "USER"
-      })
-    })
-     .then(response => response.text())
-.then(data => {
-  alert("User registered successfully");
-})
-.catch(error => {
-  alert("Registration failed");
-  console.log(error);
-});
+  const registerUser = async () => {
+    if (!name.trim() || !email.trim()) {
+      alert("Please enter both Name and Email before registering.");
+      return;
+    }
+
+    try {
+      const response = await fetch("https://resume-analyzer-6f4q.onrender.com/users/register", {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          name: name.trim(),
+          email: email.trim(),
+          password: "1234",
+          role: "USER"
+        })
+      });
+
+      if (!response.ok) {
+        const errorText = await response.text();
+        throw new Error(errorText || `Status ${response.status}`);
+      }
+
+      const data = await response.json().catch(() => null);
+      console.log("registerUser success", data);
+
+      alert("User registered successfully");
+      setName("");
+      setEmail("");
+    } catch (error) {
+      alert("Registration failed: " + (error.message || "unknown error"));
+      console.error("registerUser error", error);
+    }
   };
 
   const uploadResume = () => {
