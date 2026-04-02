@@ -11,7 +11,7 @@ function App() {
   const [skills, setSkills] = useState([]);
 
   const registerUser = () => {
-    fetch("http://localhost:8080/users/register", {
+    fetch("https://resume-analyzer-6f4q.onrender.com/users/register", {
       method: "POST",
       headers: {
         "Content-Type": "application/json"
@@ -23,8 +23,14 @@ function App() {
         role: "USER"
       })
     })
-      .then(response => response.text())
-      .then(data => alert("User registered successfully"));
+     .then(response => response.text())
+.then(data => {
+  alert("User registered successfully");
+})
+.catch(error => {
+  alert("Registration failed");
+  console.log(error);
+});
   };
 
   const uploadResume = () => {
